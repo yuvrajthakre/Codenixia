@@ -1,0 +1,10 @@
+chat_lead/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.db
+.streamlit/secrets.toml
+business_assistant.db
+.env

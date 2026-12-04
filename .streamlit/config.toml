@@ -1,0 +1,23 @@
+[client]
+# Keep the Cloud app chrome compact for visitors.
+toolbarMode = "minimal"
+
+[browser]
+# Avoid sending anonymous usage data from deployed instances.
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#2563EB"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#131F33"
+textColor = "#E7EEFA"
+borderColor = "#2A3A52"
+baseRadius = "large"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#101A2B"
+secondaryBackgroundColor = "#131F33"
+textColor = "#E6EDF7"
+primaryColor = "#2563EB"
