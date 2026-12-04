@@ -65,6 +65,9 @@ def display_local_time(value, timezone_name):
 
 def navigate_to(page, interest=None):
     st.session_state["main_navigation"] = page
+    st.session_state["pending_navigation"] = page
+    st.query_params["page"] = page
+    st.session_state["last_query_page"] = page
     if interest:
         st.session_state["lead_interest"] = interest
 
@@ -77,11 +80,15 @@ def navigate_from_menu(page):
 
 def activate_navigation_page(page):
     st.session_state["main_navigation"] = page
+    st.session_state["last_query_page"] = page
 
 
 def navigate_to_course(course):
     st.session_state["public_course_selection"] = course
     st.session_state["main_navigation"] = "Course Details"
+    st.session_state["pending_navigation"] = "Course Details"
+    st.query_params["page"] = "Course Details"
+    st.session_state["last_query_page"] = "Course Details"
 
 
 def navigate_to_contact(course=None):
@@ -332,37 +339,37 @@ st.session_state.setdefault("main_navigation", "Home")
 
 navigation_pages = [
     st.Page(
-        lambda: activate_navigation_page("Home"),
+        lambda: None,
         title="Home",
         icon=":material/home:",
         url_path="home",
     ),
     st.Page(
-        lambda: activate_navigation_page("Course Details"),
+        lambda: None,
         title="Course Details",
         icon=":material/school:",
         url_path="course-details",
     ),
     st.Page(
-        lambda: activate_navigation_page("AI Assistant"),
+        lambda: None,
         title="AI Assistant",
         icon=":material/forum:",
         url_path="ai-assistant",
     ),
     st.Page(
-        lambda: activate_navigation_page("Get in Touch"),
+        lambda: None,
         title="Get in Touch",
         icon=":material/mail:",
         url_path="get-in-touch",
     ),
     st.Page(
-        lambda: activate_navigation_page("Admin Dashboard"),
+        lambda: None,
         title="Admin Dashboard",
         icon=":material/dashboard:",
         url_path="admin-dashboard",
     ),
     st.Page(
-        lambda: activate_navigation_page("About"),
+        lambda: None,
         title="About",
         icon=":material/info:",
         url_path="about",
@@ -371,7 +378,13 @@ navigation_pages = [
 selected_navigation_page = st.navigation(navigation_pages, position="sidebar")
 selected_navigation_page.run()
 
-page = st.session_state["main_navigation"]
+pending_navigation = st.session_state.pop("pending_navigation", None)
+if pending_navigation in page_options:
+    page = pending_navigation
+    st.session_state["main_navigation"] = page
+else:
+    page = selected_navigation_page.title
+    st.session_state["main_navigation"] = page
 
 navigation_changed = previous_page is not None and previous_page != page
 st.session_state["last_rendered_page"] = page
