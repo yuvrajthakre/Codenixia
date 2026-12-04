@@ -1,8 +1,8 @@
 # Codenixia AI Technology Institute — AI-Powered Lead Generation Platform
 
-**Repository:** [yuvrajthakre/chat-bot](https://github.com/yuvrajthakre/chat-bot)
+**Repository:** [yuvrajthakre/Codenixia](https://github.com/yuvrajthakre/Codenixia)
 
-**Streamlit Cloud:** Follow the deployment steps in section 6.7.
+**Live app:** [codenixia-chat-bot-ai.streamlit.app](https://codenixia-chat-bot-ai.streamlit.app/)
 
 ## Project overview
 
@@ -175,15 +175,15 @@ Create or update the Cloud app with these settings:
 
 | Setting | Value |
 |---|---|
-| Repository | `yuvrajthakre/chat-bot` |
+| Repository | [yuvrajthakre/Codenixia](https://github.com/yuvrajthakre/Codenixia) |
 | Branch | `main` |
 | Main file path | `app.py` |
 
-Keep `requirements.txt`, `.streamlit/config.toml`, and `assets/institute.css` in the repository root and commit them with the app. Cloud installs the Python dependencies from `requirements.txt`. The responsive top navigation is rendered by `app.py` and styled by `assets/institute.css`; deploy the root `app.py` rather than a different or older entry point.
+Keep `requirements.txt`, `.streamlit/config.toml`, and `assets/institute.css` in the repository root and commit them with the app. Cloud installs the Python dependencies from `requirements.txt`. The sidebar navigation is rendered by `app.py` and styled by `assets/institute.css`; deploy the root `app.py` rather than a different entry point.
 
 To configure optional API keys, the admin password, or SMTP settings, add only the values you use under **App settings > Secrets**. Use `.streamlit/secrets.toml.example` as a key reference, but replace its placeholders and never commit real secrets. The app can start without AI or SMTP credentials.
 
-After pushing changes to `main`, wait for the Cloud deployment to finish, then reload the app. If the old sidebar-based UI still appears, check that the Cloud app is connected to this repository, the `main` branch, and `app.py`, then reboot it from the Cloud app settings.
+The deployed application is available at [codenixia-chat-bot-ai.streamlit.app](https://codenixia-chat-bot-ai.streamlit.app/). After pushing changes to `main`, wait for the Cloud deployment to finish, then reload the app. If changes do not appear, check that the Cloud app is connected to this repository, the `main` branch, and `app.py`, then reboot it from the Cloud app settings.
 
 ## 7. Environment configuration
 
