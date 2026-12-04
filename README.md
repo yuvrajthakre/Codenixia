@@ -10,6 +10,10 @@ This project is a Streamlit application for Codenixia AI Technology Institute. I
 
 The app is intended for demonstration and learning. It is not a production CRM or a hardened authentication system.
 
+## Architecture
+
+The project architecture is available in Mermaid format at [architecture.mmd](architecture.mmd).
+
 ## Project objectives
 
 - Present training, internship, industrial training, live-project, and career-development information.

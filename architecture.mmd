@@ -1,0 +1,113 @@
+flowchart TB
+    visitor["User / Website Visitor"]
+    admin["Administrator"]
+
+    subgraph client["Browser"]
+        ui["Streamlit Web Interface"]
+        nav["Sidebar Navigation"]
+        chat_ui["Chat Assistant UI"]
+        lead_ui["Get in Touch Form"]
+        dashboard_ui["Admin Dashboard"]
+    end
+
+    subgraph app["Codenixia Streamlit Application"]
+        app_entry["app.py<br/>Session State, Routing & Page Rendering"]
+
+        subgraph pages["Application Pages"]
+            home["Home"]
+            courses["Course Details"]
+            assistant["AI Assistant"]
+            contact["Get in Touch"]
+            dashboard["Admin Dashboard"]
+            about["About"]
+        end
+
+        subgraph core["Python Application Services"]
+            catalog["course_catalog.py<br/>Built-in Course Data"]
+            chatbot["chatbot.py<br/>Retrieval & Response Logic"]
+            knowledge["knowledge_base.py<br/>Document Extraction, Chunking & Retrieval"]
+            leads["leads.py<br/>Lead Validation Support & Status Updates"]
+            database["database.py<br/>SQLAlchemy Models & Queries"]
+            automation["automation.py<br/>SMTP Notifications"]
+            config["config.py<br/>Environment & Streamlit Secrets"]
+        end
+
+        subgraph assets["Presentation Assets"]
+            css["assets/institute.css"]
+            theme[".streamlit/config.toml"]
+        end
+    end
+
+    subgraph storage["Local / Persistent Storage"]
+        sqlite[("SQLite Database<br/>business_assistant.db")]
+        chroma[("ChromaDB Vector Store")]
+        docs["Uploaded Course Documents"]
+        test_db[("Test SQLite Database")]
+    end
+
+    subgraph external["External Providers"]
+        gemini["Google Gemini<br/>Chat & Embeddings"]
+        openai["OpenAI<br/>Chat & Embeddings"]
+        smtp["SMTP Email Server"]
+    end
+
+    visitor --> ui
+    admin --> ui
+    ui --> nav
+    nav --> app_entry
+    app_entry --> pages
+
+    ui --> chat_ui
+    ui --> lead_ui
+    ui --> dashboard_ui
+
+    chat_ui --> chatbot
+    lead_ui --> leads
+    dashboard_ui --> database
+    dashboard_ui --> knowledge
+
+    chatbot --> catalog
+    chatbot --> knowledge
+    chatbot --> database
+
+    knowledge --> catalog
+    knowledge --> docs
+    knowledge --> chroma
+
+    leads --> database
+    leads --> automation
+    automation --> smtp
+
+    database --> sqlite
+    database --> test_db
+
+    config --> app_entry
+    config --> chatbot
+    config --> knowledge
+    config --> database
+    config --> automation
+
+    chatbot -->|"Configured Provider"| gemini
+    chatbot -->|"Configured Provider"| openai
+    knowledge -->|"Configured Embeddings"| gemini
+    knowledge -->|"Configured Embeddings"| openai
+
+    chatbot -.->|"No provider / No key"| knowledge
+    knowledge -.->|"Local fallback"| catalog
+
+    css --> ui
+    theme --> ui
+
+    classDef person fill:#eef6ff,stroke:#2563eb,color:#0f172a;
+    classDef interface fill:#f8fafc,stroke:#64748b,color:#0f172a;
+    classDef service fill:#ecfdf5,stroke:#059669,color:#052e16;
+    classDef storage fill:#fff7ed,stroke:#ea580c,color:#431407;
+    classDef external fill:#faf5ff,stroke:#9333ea,color:#3b0764;
+    classDef asset fill:#f1f5f9,stroke:#475569,color:#0f172a;
+
+    class visitor,admin person;
+    class ui,nav,chat_ui,lead_ui,dashboard_ui,home,courses,assistant,contact,dashboard,about interface;
+    class app_entry,catalog,chatbot,knowledge,leads,database,automation,config service;
+    class sqlite,chroma,docs,test_db storage;
+    class gemini,openai,smtp external;
+    class css,theme asset;
